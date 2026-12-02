@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#faf8f6">
+  <meta name="description" content="Примерьте помаду, тональный крем и тушь для бровей на себе в реальном времени или подберите образ на модели.">
+  <title>Nuance Studio — Виртуальная примерочная</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/nuance.svg">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preload" as="image" href="./assets/model.jpg">
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9a2.5 2.5 0 0 1 4.9.6c0 1.8-2.5 2.1-2.5 4M12 16.7v.1"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24"><path d="M8.2 6.5 9.6 4h4.8l1.5 2.5h3.4a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4.7a2 2 0 0 1-2-2v-10a2 2 0 0 1 2-2z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+    <symbol id="i-split" viewBox="0 0 24 24"><rect x="3.2" y="5" width="17.6" height="14" rx="3"/><path d="M12 3.2v17.6M15 8.3l2.5 0M15 12h2.5M15 15.7h2.5"/></symbol>
+    <symbol id="i-expand" viewBox="0 0 24 24"><path d="M9 4.5H4.5V9M15 4.5h4.5V9M19.5 15v4.5H15M9 19.5H4.5V15"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.3 4.2L19 7"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24"><path d="M4.6 10a7.7 7.7 0 1 1 1 7.1M4 4.5v5.8h5.8"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5.5" y="10" width="13" height="10" rx="2.4"/><path d="M8.3 10V7.5a3.7 3.7 0 0 1 7.4 0V10M12 14.2v1.7"/></symbol>
+    <symbol id="i-bag" viewBox="0 0 24 24"><path d="M8 7V6a3 3 0 0 1 3-3h2a3 3 0 0 1 3 3v1M6.7 7h10.6a2.2 2.2 0 0 1 2.1 1.8l1.4 9a2.3 2.3 0 0 1-2.3 2.7h-13a2.3 2.3 0 0 1-2.3-2.7l1.4-9A2.2 2.2 0 0 1 6.7 7Z"/><path d="M5 11h14m-4 0v2"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path d="m10 3 1.8 5.2L17 10l-5.2 1.8L10 17l-1.8-5.2L3 10l5.2-1.8zM18 14l.9 2.6 2.6.9-2.6.9L18 21l-.9-2.6-2.6-.9 2.6-.9z"/></symbol>
+    <symbol id="i-person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="3.4"/><path d="M5.2 20v-1.4a6.8 6.8 0 0 1 13.6 0V20"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+  </svg>
+  <header class="masthead">
+    <div class="shell mast-inner">
+      <div class="brand" aria-label="Nuance Beauty Studio"><img src="./assets/nuance.svg" alt="" width="34" height="34"><span class="wordmark">nuance<span>.</span></span><span class="brand-type" lang="en">BEAUTY STUDIO</span></div>
+      <button id="open-help" class="help-button"><svg class="icon"><use href="#i-help"/></svg><span>Как это работает</span></button>
+    </div>
+  </header>
+  <main class="shell">
+    <section class="intro" aria-labelledby="page-title">
+      <h1 id="page-title">Виртуальная <em>примерочная</em></h1>
+      <p>Подберите оттенки макияжа на модели или примерьте их на себе с помощью камеры.</p>
+    </section>
+    <div class="workspace">
+      <section class="mirror-column" aria-label="Зеркало примерочной">
+        <div class="mirror" id="mirror">
+          <div class="scene">
+            <img id="portrait" src="./assets/model.jpg" alt="Демо-модель для примерки макияжа" fetchpriority="high">
+            <canvas id="surface" aria-label="Результат примерки"></canvas>
+          </div>
+          <video id="camera-video" playsinline muted></video>
+          <div class="top-tools"><span class="mode-chip"><span class="status-dot"></span><span id="mode-label">Демо-модель</span></span><button class="icon-button" id="expand" aria-label="Развернуть зеркало" title="Развернуть зеркало" aria-pressed="false"><svg class="icon"><use href="#i-expand"/></svg></button></div>
+          <div id="comparison" hidden><span class="compare-label left-label">До</span><span class="compare-label right-label">После</span><div class="divider" id="divider"><span>‹ ›</span></div><input id="split-position" type="range" min="5" max="95" value="50" aria-label="Граница сравнения до и после"></div>
+          <div class="mirror-bottom"><p id="camera-message" class="camera-message" role="status" hidden></p><div class="mirror-actions">
+            <button type="button" class="camera-button" id="toggle-camera"><svg class="icon"><use href="#i-camera"/></svg><span>Включить камеру</span></button>
+            <button type="button" class="compare-button" id="compare" aria-pressed="false"><svg class="icon"><use href="#i-split"/></svg><span>До / после</span></button>
+          </div></div>
+        </div>
+        <p class="privacy"><svg class="icon"><use href="#i-lock"/></svg>Изображение с камеры остаётся на вашем устройстве</p>
+      </section>
+      <section class="palette" aria-labelledby="palette-title">
+        <div class="panel-heading"><h2 id="palette-title">Косметичка</h2><span class="bag-mark"><svg class="icon"><use href="#i-bag"/></svg></span></div>
+        <h3 id="product-label">Средство</h3>
+        <div id="products" class="products" role="group" aria-labelledby="product-label"></div>
+        <div class="shade-section">
+          <div class="row-title"><h3 id="shade-heading">Оттенок</h3><span class="shade-count">6 оттенков</span></div>
+          <div id="swatches" class="swatches" role="group" aria-labelledby="shade-heading"></div>
+          <div class="shade-info"><span id="shade-code" class="shade-code">01</span><div><h4 id="shade-name">Пыльная роза</h4><p id="shade-description">Мягкий розовый с тёплым подтоном</p></div></div>
+        </div>
+        <div class="intensity"><div class="row-title"><label for="strength">Интенсивность</label><output id="percentage" for="strength">70%</output></div><input id="strength" type="range" min="0" max="100" step="1" value="70" aria-label="Интенсивность выбранного средства"></div>
+        <button id="reset" class="reset-button"><svg class="icon"><use href="#i-reset"/></svg>Сбросить макияж</button>
+        <p id="announcement" class="sr-only" aria-live="polite"></p>
+      </section>
+    </div>
+  </main>
+  <dialog id="instructions"><div class="dialog-body"><div class="dialog-heading"><h2>Как примерить макияж</h2><button class="dialog-close" aria-label="Закрыть"><svg class="icon"><use href="#i-close"/></svg></button></div><ol><li><b>Выберите зеркало.</b> Начните с демо-модели или нажмите «Включить камеру» и разрешите браузеру доступ. Повернитесь лицом к свету.</li><li><b>Соберите образ.</b> Выберите средство, нажмите на оттенок и настройте интенсивность. Все три средства можно сочетать.</li><li><b>Сравните результат.</b> Нажмите «До / после» и переместите границу на изображении.</li></ol><p>Освещение, камера и экран влияют на передачу цвета. Кадры обрабатываются на вашем устройстве.</p><button class="dialog-done">Понятно</button></div></dialog>
+  <script type="module" src="./studio.js"></script>
+</body>
+</html>
